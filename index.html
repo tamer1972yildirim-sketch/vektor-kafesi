@@ -19,7 +19,7 @@
 <body class="flex flex-col h-full w-full">
 
   <!-- TOP HUD -->
-  <header class="w-full max-w-3xl mx-auto px-2.5 pt-2 pb-1 z-20 shrink-0">
+  <header id="top-hud" class="w-full max-w-3xl mx-auto px-2.5 pb-1 z-20 shrink-0">
     <!-- Stats Row -->
     <div class="grid grid-cols-3 gap-1.5">
       <div class="glass-panel rounded-xl px-2 py-1 text-center">
@@ -66,7 +66,7 @@
   </main>
 
   <!-- BOTTOM CONTROLS DOCK -->
-  <footer class="w-full max-w-3xl mx-auto px-2.5 pb-2 pt-1 z-20 shrink-0" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+  <footer id="bottom-dock" class="w-full max-w-3xl mx-auto px-2.5 pt-1 z-20 shrink-0">
     <!-- Block Dock + Hammer -->
     <div class="glass-panel rounded-2xl px-3 py-1.5 sm:p-2 flex items-center justify-between gap-2">
       <!-- Hammer Booster -->
@@ -95,10 +95,10 @@
   </footer>
 
   <!-- END / GAME OVER MODAL -->
-  <div id="modal-result" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="glass-panel rounded-2xl max-w-sm w-full p-5 text-center shadow-2xl border border-slate-600/50 max-h-[92dvh] overflow-y-auto">
+  <div id="modal-result" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-3">
+    <div id="result-card" class="glass-panel rounded-2xl max-w-sm w-full p-4 text-center shadow-2xl border border-slate-600/50 max-h-[92%] overflow-y-auto">
       <!-- Game Identity + Sound & Help Controls -->
-      <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-700/60 text-left">
+      <div class="res-header flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-700/60 text-left">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br border border-cyan-400/45 shadow-[0_0_16px_rgba(34,211,238,0.28)] flex items-center justify-center shrink-0 overflow-hidden">
             <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Vektör Kafesi Amblemi">
@@ -155,38 +155,38 @@
       <h2 id="res-title" class="text-xl font-black text-white mb-1">Oyun Bitti!</h2>
       <p id="res-desc" class="text-xs sm:text-sm text-slate-300 mb-3">Harika 3B kesişimler yakaladın.</p>
 
-      <div class="grid grid-cols-2 gap-2 mb-3">
-        <div class="subcard-panel rounded-xl p-2.5">
+      <div class="res-stats-grid grid grid-cols-2 gap-2 mb-3">
+        <div class="subcard-panel rounded-xl p-2">
           <div class="text-[10px] uppercase text-slate-400 font-bold">Skor</div>
           <div id="res-score" class="text-lg font-extrabold text-amber-300 tabular-nums">0</div>
         </div>
-        <div class="subcard-panel rounded-xl p-2.5">
+        <div class="subcard-panel rounded-xl p-2">
           <div id="res-best-label" class="text-[10px] uppercase text-slate-400 font-bold">En İyi</div>
           <div id="res-best" class="text-lg font-extrabold text-emerald-300 tabular-nums">0</div>
         </div>
-        <div class="subcard-panel rounded-xl p-2.5">
+        <div class="subcard-panel rounded-xl p-2">
           <div class="text-[10px] uppercase text-slate-400 font-bold">Patlatılan Hat</div>
           <div id="res-lines" class="text-lg font-extrabold text-cyan-300 tabular-nums">0</div>
         </div>
-        <div class="subcard-panel rounded-xl p-2.5">
+        <div class="subcard-panel rounded-xl p-2">
           <div class="text-[10px] uppercase text-slate-400 font-bold">Örüntü / Seri</div>
           <div id="res-patterns" class="text-lg font-extrabold text-rose-300 tabular-nums">0</div>
         </div>
       </div>
 
       <!-- Mode Switcher Pills -->
-      <div class="mb-2.5 text-left">
+      <div class="res-section mb-2.5 text-left">
         <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold mb-1">Oyun Modu</div>
-        <div class="flex items-center gap-1.5">
+        <div class="grid grid-cols-2 gap-1.5">
           <button id="btn-mode-endless" type="button" class="theme-pill theme-pill-active">♾️ Sonsuz Mod</button>
           <button id="btn-mode-daily" type="button" class="theme-pill">📅 Günlük Kafes</button>
         </div>
       </div>
 
-      <!-- Theme Switcher Pills -->
-      <div class="mb-3 text-left">
+      <!-- Theme Switcher Pills (3 equal columns) -->
+      <div class="res-section mb-3 text-left">
         <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold mb-1">Tema</div>
-        <div id="theme-pills" class="flex items-center gap-1.5">
+        <div id="theme-pills" class="grid grid-cols-3 gap-1.5">
           <button type="button" data-theme-opt="space" class="theme-pill theme-pill-active">🌌 Koyu Uzay</button>
           <button type="button" data-theme-opt="glacier" class="theme-pill">❄️ Buzul</button>
           <button type="button" data-theme-opt="gold" class="theme-pill">✨ Altın Gece</button>
@@ -196,13 +196,13 @@
       <!-- Share Daily Button (visible in daily mode) -->
       <button id="btn-share-daily" type="button" class="hidden w-full mb-2 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold text-xs hover:brightness-110 transition">📋 Günlük Skoru Kopyala</button>
 
-      <div class="flex gap-2 mb-3">
-        <button id="btn-res-retry" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm transition">Tekrar Oyna</button>
-        <button id="btn-res-next" type="button" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-extrabold text-sm hover:brightness-110 transition">📅 Günlük Kafes</button>
+      <div class="res-actions flex gap-2 mb-3">
+        <button id="btn-res-retry" type="button" class="flex-1 py-2.5 px-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs sm:text-sm whitespace-nowrap transition">Tekrar Oyna</button>
+        <button id="btn-res-next" type="button" class="flex-1 py-2.5 px-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-extrabold text-xs sm:text-sm whitespace-nowrap hover:brightness-110 transition">📅 Günlük Kafes</button>
       </div>
 
       <!-- Developer Credit Badge -->
-      <div class="rounded-xl bg-slate-900/85 border border-slate-700/70 px-3 py-2 text-center shadow-inner">
+      <div class="res-credit rounded-xl bg-slate-900/85 border border-slate-700/70 px-3 py-2 text-center shadow-inner">
         <div class="flex items-center justify-center gap-1.5 text-xs font-extrabold text-slate-100">
           <span class="inline-block w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.85)]"></span>
           <span>Tasarım &amp; Geliştirme: Tamer Yıldırım</span>
@@ -213,8 +213,8 @@
   </div>
 
   <!-- HELP MODAL (above result modal: z-[60]) -->
-  <div id="modal-help" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
-    <div class="glass-panel rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-600/50 max-h-[92dvh] overflow-y-auto">
+  <div id="modal-help" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[60] flex items-center justify-center p-3">
+    <div id="help-card" class="glass-panel rounded-2xl max-w-md w-full p-4 shadow-2xl border border-slate-600/50 max-h-[92%] overflow-y-auto">
       <div class="flex items-center justify-between mb-3">
         <h2 class="text-lg font-extrabold text-cyan-300">Vektör Kafesi Nasıl Oynanır?</h2>
         <button id="btn-close-help" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-sm font-bold">✕</button>
@@ -402,6 +402,7 @@
           id: 'space',
           label: '🌌 Koyu Uzay',
           metaColor: '#0f172a',
+          bgSolid: '#060b16',
           rodColor: 0x94a3b8,
           jointColor: 0x94a3b8,
           gridCenter: 0x38bdf8,
@@ -415,6 +416,7 @@
           id: 'glacier',
           label: '❄️ Buzul Kristal',
           metaColor: '#0c2d48',
+          bgSolid: '#041322',
           rodColor: 0x67e8f9,
           jointColor: 0xa5f3fc,
           gridCenter: 0x22d3ee,
@@ -428,6 +430,7 @@
           id: 'gold',
           label: '✨ Altın Gece',
           metaColor: '#1c130b',
+          bgSolid: '#090604',
           rodColor: 0xfbbf24,
           jointColor: 0xfde68a,
           gridCenter: 0xf59e0b,
@@ -564,40 +567,58 @@
       const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
 
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
+
+      // Detect older/lower-tier mobile GPUs (e.g. Mali-G51 on Huawei P30 Lite) without sacrificing visual gloss
+      const isLowEndGPU = (() => {
+        try {
+          const gl = renderer.getContext();
+          const dbg = gl && gl.getExtension('WEBGL_debug_renderer_info');
+          const gpuName = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : '';
+          const weakGpu = /mali-g51|mali-g52|mali-t\d+|adreno\s*\(tm\)\s*(3|4|50|51)\d|powervr|sgx/i.test(gpuName);
+          const lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
+          return weakGpu || (lowMem && /android/i.test(navigator.userAgent || ''));
+        } catch (e) {
+          return false;
+        }
+      })();
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isLowEndGPU ? 1.35 : 2));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 0.98;
 
       function createStudioEnvMap() {
+        const w = isLowEndGPU ? 512 : 1024;
+        const h = isLowEndGPU ? 256 : 512;
+        const sc = w / 1024;
         const ec = document.createElement('canvas');
-        ec.width = 1024;
-        ec.height = 512;
+        ec.width = w;
+        ec.height = h;
         const ectx = ec.getContext('2d');
-        const bg = ectx.createLinearGradient(0, 0, 0, 512);
+        const bg = ectx.createLinearGradient(0, 0, 0, h);
         bg.addColorStop(0, '#334155');
         bg.addColorStop(0.45, '#1e293b');
         bg.addColorStop(1, '#090e1a');
         ectx.fillStyle = bg;
-        ectx.fillRect(0, 0, 1024, 512);
+        ectx.fillRect(0, 0, w, h);
 
-        const topSoft = ectx.createRadialGradient(512, 72, 20, 512, 72, 300);
+        const topSoft = ectx.createRadialGradient(512 * sc, 72 * sc, 20 * sc, 512 * sc, 72 * sc, 300 * sc);
         topSoft.addColorStop(0, 'rgba(255,255,255,0.95)');
         topSoft.addColorStop(0.5, 'rgba(224,242,254,0.45)');
         topSoft.addColorStop(1, 'rgba(255,255,255,0)');
         ectx.fillStyle = topSoft;
-        ectx.fillRect(0, 0, 1024, 512);
+        ectx.fillRect(0, 0, w, h);
 
-        const rimL = ectx.createRadialGradient(180, 256, 16, 180, 256, 220);
+        const rimL = ectx.createRadialGradient(180 * sc, 256 * sc, 16 * sc, 180 * sc, 256 * sc, 220 * sc);
         rimL.addColorStop(0, 'rgba(56,189,248,0.85)');
         rimL.addColorStop(1, 'rgba(56,189,248,0)');
         ectx.fillStyle = rimL;
-        ectx.fillRect(0, 0, 1024, 512);
+        ectx.fillRect(0, 0, w, h);
 
-        const rimR = ectx.createRadialGradient(840, 280, 16, 840, 280, 220);
+        const rimR = ectx.createRadialGradient(840 * sc, 280 * sc, 16 * sc, 840 * sc, 280 * sc, 220 * sc);
         rimR.addColorStop(0, 'rgba(253,224,71,0.7)');
         rimR.addColorStop(1, 'rgba(253,224,71,0)');
         ectx.fillStyle = rimR;
-        ectx.fillRect(0, 0, 1024, 512);
+        ectx.fillRect(0, 0, w, h);
 
         const tex = new THREE.CanvasTexture(ec);
         tex.mapping = THREE.EquirectangularReflectionMapping;
@@ -653,27 +674,47 @@
         const half = SPACING * 1.5;
         const fullLen = SPACING * 3;
 
-        const rodMat = new THREE.MeshPhysicalMaterial({
-          color: 0x94a3b8,
-          roughness: 0.25,
-          metalness: 0.1,
-          clearcoat: 0.5,
-          clearcoatRoughness: 0.2,
-          transparent: true,
-          opacity: 0.17,
-          depthWrite: false
-        });
+        const rodMat = isLowEndGPU
+          ? new THREE.MeshStandardMaterial({
+              color: 0x94a3b8,
+              roughness: 0.2,
+              metalness: 0.18,
+              envMapIntensity: 0.95,
+              transparent: true,
+              opacity: 0.19,
+              depthWrite: false
+            })
+          : new THREE.MeshPhysicalMaterial({
+              color: 0x94a3b8,
+              roughness: 0.25,
+              metalness: 0.1,
+              clearcoat: 0.5,
+              clearcoatRoughness: 0.2,
+              transparent: true,
+              opacity: 0.17,
+              depthWrite: false
+            });
 
-        const jointMat = new THREE.MeshPhysicalMaterial({
-          color: 0x94a3b8,
-          roughness: 0.22,
-          metalness: 0.12,
-          clearcoat: 0.6,
-          clearcoatRoughness: 0.15,
-          transparent: true,
-          opacity: 0.25,
-          depthWrite: false
-        });
+        const jointMat = isLowEndGPU
+          ? new THREE.MeshStandardMaterial({
+              color: 0x94a3b8,
+              roughness: 0.18,
+              metalness: 0.2,
+              envMapIntensity: 1.0,
+              transparent: true,
+              opacity: 0.27,
+              depthWrite: false
+            })
+          : new THREE.MeshPhysicalMaterial({
+              color: 0x94a3b8,
+              roughness: 0.22,
+              metalness: 0.12,
+              clearcoat: 0.6,
+              clearcoatRoughness: 0.15,
+              transparent: true,
+              opacity: 0.25,
+              depthWrite: false
+            });
 
         cageRefs.rodMat = rodMat;
         cageRefs.jointMat = jointMat;
@@ -748,6 +789,8 @@
         const t = THEMES[themeId] || THEMES.space;
         state.theme = t.id;
         document.documentElement.setAttribute('data-theme', t.id);
+        document.documentElement.style.backgroundColor = t.bgSolid;
+        document.body.style.backgroundColor = t.bgSolid;
 
         const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) metaTheme.setAttribute('content', t.metaColor);
@@ -781,96 +824,96 @@
         } catch (e) {}
       }
 
-      // Procedural 1024x1024 canvas textures for ultra-crisp blocks (digits 1-9, Joker ★, Time ⏱)
+      // Procedural 512x512 cached canvas textures for crisp, low-VRAM glossy blocks
       const textureCache = {};
       function getBlockTexture(val, colorIdx, special = null) {
         const key = `${val}_${colorIdx}_${special || 'std'}`;
         if (textureCache[key]) return textureCache[key];
 
         const c = document.createElement('canvas');
-        c.width = 1024;
-        c.height = 1024;
+        c.width = 512;
+        c.height = 512;
         const ctx = c.getContext('2d');
 
         if (special === 'joker') {
-          const grad = ctx.createRadialGradient(420, 340, 64, 512, 512, 760);
+          const grad = ctx.createRadialGradient(210, 170, 32, 256, 256, 380);
           grad.addColorStop(0, '#e879f9');
           grad.addColorStop(0.52, '#9333ea');
           grad.addColorStop(1, '#4c1d95');
           ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, 1024, 1024);
+          ctx.fillRect(0, 0, 512, 512);
 
           ctx.strokeStyle = 'rgba(253, 224, 71, 0.78)';
-          ctx.lineWidth = 24;
+          ctx.lineWidth = 12;
           ctx.beginPath();
-          ctx.arc(512, 512, 344, 0, Math.PI * 2);
+          ctx.arc(256, 256, 172, 0, Math.PI * 2);
           ctx.stroke();
 
           ctx.fillStyle = '#fef08a';
-          ctx.font = '900 500px Inter, Arial, sans-serif';
+          ctx.font = '900 250px Inter, Arial, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.shadowColor = 'rgba(250, 204, 21, 0.55)';
-          ctx.shadowBlur = 36;
-          ctx.fillText('★', 512, 536);
+          ctx.shadowBlur = 18;
+          ctx.fillText('★', 256, 268);
         } else {
           const col = COLORS[colorIdx];
-          const grad = ctx.createRadialGradient(416, 352, 72, 512, 512, 780);
+          const grad = ctx.createRadialGradient(208, 176, 36, 256, 256, 390);
           grad.addColorStop(0, col.light);
           grad.addColorStop(0.62, col.dark);
           grad.addColorStop(1, col.dark);
           ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, 1024, 1024);
+          ctx.fillRect(0, 0, 512, 512);
 
-          const sheen = ctx.createLinearGradient(0, 0, 1024, 1024);
+          const sheen = ctx.createLinearGradient(0, 0, 512, 512);
           sheen.addColorStop(0, 'rgba(255,255,255,0.24)');
           sheen.addColorStop(0.5, 'rgba(255,255,255,0)');
           sheen.addColorStop(1, 'rgba(0,0,0,0.18)');
           ctx.fillStyle = sheen;
-          ctx.fillRect(0, 0, 1024, 1024);
+          ctx.fillRect(0, 0, 512, 512);
 
           if (special === 'time') {
             ctx.strokeStyle = 'rgba(45, 212, 191, 0.72)';
-            ctx.lineWidth = 18;
+            ctx.lineWidth = 9;
             ctx.beginPath();
-            ctx.arc(512, 512, 370, 0, Math.PI * 2);
+            ctx.arc(256, 256, 185, 0, Math.PI * 2);
             ctx.stroke();
           }
 
           ctx.fillStyle = '#ffffff';
-          ctx.font = '800 496px Inter, Arial, sans-serif';
+          ctx.font = '800 248px Inter, Arial, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.shadowColor = 'rgba(0,0,0,0.34)';
-          ctx.shadowBlur = 32;
-          ctx.shadowOffsetY = 22;
-          ctx.fillText(String(val), 512, 536);
+          ctx.shadowBlur = 16;
+          ctx.shadowOffsetY = 11;
+          ctx.fillText(String(val), 256, 268);
 
           if (special === 'time') {
             ctx.shadowBlur = 0;
             ctx.shadowOffsetY = 0;
             ctx.fillStyle = '#0f766e';
             ctx.beginPath();
-            ctx.arc(804, 220, 108, 0, Math.PI * 2);
+            ctx.arc(402, 110, 54, 0, Math.PI * 2);
             ctx.fill();
             ctx.strokeStyle = '#fef08a';
-            ctx.lineWidth = 14;
+            ctx.lineWidth = 7;
             ctx.stroke();
 
             ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = 14;
+            ctx.lineWidth = 7;
             ctx.lineCap = 'round';
             ctx.beginPath();
-            ctx.moveTo(804, 220);
-            ctx.lineTo(804, 164);
-            ctx.moveTo(804, 220);
-            ctx.lineTo(844, 240);
+            ctx.moveTo(402, 110);
+            ctx.lineTo(402, 82);
+            ctx.moveTo(402, 110);
+            ctx.lineTo(422, 120);
             ctx.stroke();
           }
         }
 
         const tex = new THREE.CanvasTexture(c);
-        tex.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
+        tex.anisotropy = Math.min(isLowEndGPU ? 4 : 16, renderer.capabilities.getMaxAnisotropy());
         tex.minFilter = THREE.LinearMipmapLinearFilter;
         tex.magFilter = THREE.LinearFilter;
         tex.generateMipmaps = true;
@@ -1023,8 +1066,8 @@
         activeFX.push({ mesh: sheathBeam, startLen: len * 1.05, life: 1.0, decay: 3.6, type: 'tether' });
 
         // 2. Instant 3-cube luminous swell & vaporize + per-cube shards & sparks at t = 0ms
-        const shardPerCube = intensityMult >= 2 ? 12 : 9;
-        const sparkPerCube = intensityMult >= 2 ? 6 : 4;
+        const shardPerCube = isLowEndGPU ? 6 : (intensityMult >= 2 ? 12 : 9);
+        const sparkPerCube = isLowEndGPU ? 3 : (intensityMult >= 2 ? 6 : 4);
 
         for (const c of cells) {
           const pos = cellToPos(c.x, c.y, c.z);
@@ -1185,18 +1228,29 @@
       function createBlockMesh(val, colorIdx, x, y, z, special = null) {
         const tex = getBlockTexture(val, colorIdx, special);
         const emissiveHex = special === 'joker' ? 0xa855f7 : (special === 'time' ? 0x14b8a6 : 0x000000);
-        const mat = new THREE.MeshPhysicalMaterial({
-          map: tex,
-          roughness: 0.22,
-          metalness: 0.05,
-          clearcoat: 0.68,
-          clearcoatRoughness: 0.14,
-          envMapIntensity: 0.78,
-          emissive: new THREE.Color(emissiveHex),
-          emissiveIntensity: special ? 0.08 : 0,
-          transparent: true,
-          opacity: 1
-        });
+        const mat = isLowEndGPU
+          ? new THREE.MeshStandardMaterial({
+              map: tex,
+              roughness: 0.18,
+              metalness: 0.14,
+              envMapIntensity: 1.05,
+              emissive: new THREE.Color(emissiveHex),
+              emissiveIntensity: special ? 0.08 : 0,
+              transparent: true,
+              opacity: 1
+            })
+          : new THREE.MeshPhysicalMaterial({
+              map: tex,
+              roughness: 0.22,
+              metalness: 0.05,
+              clearcoat: 0.68,
+              clearcoatRoughness: 0.14,
+              envMapIntensity: 0.78,
+              emissive: new THREE.Color(emissiveHex),
+              emissiveIntensity: special ? 0.08 : 0,
+              transparent: true,
+              opacity: 1
+            });
         const mesh = new THREE.Mesh(blockGeo, mat);
         mesh.position.copy(cellToPos(x, y, z));
         mesh.scale.set(0.05, 0.05, 0.05);
@@ -2144,6 +2198,30 @@
 
         renderer.render(scene, camera);
       }
+
+      // Pause WebGL animation & countdown timer when app goes to background
+      let pausedByVisibility = false;
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (animFrameId !== null) {
+            cancelAnimationFrame(animFrameId);
+            animFrameId = null;
+          }
+          if (!state.gameOver && state.timerId !== null) {
+            stopTimer();
+            pausedByVisibility = true;
+          }
+        } else {
+          prevTime = performance.now();
+          if (animFrameId === null) {
+            animate(prevTime);
+          }
+          if (pausedByVisibility && !state.gameOver) {
+            pausedByVisibility = false;
+            startTimerLoop();
+          }
+        }
+      });
 
       // Boot on window load
       window.addEventListener('load', () => {
