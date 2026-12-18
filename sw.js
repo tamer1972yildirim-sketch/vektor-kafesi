@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vektor-kafesi-v6';
+const CACHE_NAME = 'vektor-kafesi-v7';
 const ASSETS = [
   './',
   './index.html',

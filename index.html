@@ -19,24 +19,24 @@
 <body class="flex flex-col h-full w-full">
 
   <!-- TOP HUD -->
-  <header id="top-hud" class="w-full max-w-3xl mx-auto px-2.5 pb-1 z-20 shrink-0">
+  <header id="top-hud" class="w-full max-w-3xl mx-auto px-2.5 shrink-0">
     <!-- Stats Row -->
     <div class="grid grid-cols-3 gap-1.5">
-      <div class="glass-panel relative z-20 rounded-xl px-2 py-1 text-center">
-        <div class="text-[10px] uppercase tracking-wider text-slate-300 font-bold leading-none">Skor</div>
-        <div id="hud-score" class="text-sm font-extrabold text-amber-300 tabular-nums mt-0.5 leading-tight">0</div>
+      <div class="hud-card rounded-xl px-2 py-1 text-center">
+        <div class="hud-label">Skor</div>
+        <div id="hud-score" class="text-sm font-extrabold tabular-nums mt-0.5 leading-tight">0</div>
       </div>
 
-      <div class="glass-panel relative z-20 rounded-xl px-2 py-1 text-center">
-        <div class="text-[10px] uppercase tracking-wider text-slate-300 font-bold leading-none">Hedef</div>
+      <div class="hud-card rounded-xl px-2 py-1 text-center">
+        <div class="hud-label">Hedef</div>
         <div id="hud-goals" class="flex items-center justify-center gap-1 mt-0.5">
           <span class="px-1.5 py-0.2 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 text-xs font-extrabold">12</span>
         </div>
       </div>
 
-      <div id="timer-card" class="glass-panel relative z-20 rounded-xl px-2 py-1 text-center transition-colors duration-300">
-        <div id="hud-limit-label" class="text-[10px] uppercase tracking-wider text-slate-300 font-bold leading-none">Süre</div>
-        <div id="hud-limit-val" class="text-sm font-extrabold text-emerald-300 tabular-nums mt-0.5 leading-tight">1:15</div>
+      <div id="timer-card" class="hud-card rounded-xl px-2 py-1 text-center transition-colors duration-300">
+        <div id="hud-limit-label" class="hud-label">Süre</div>
+        <div id="hud-limit-val" class="text-sm font-extrabold tabular-nums mt-0.5 leading-tight">1:15</div>
       </div>
     </div>
   </header>
