@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="Vektör Kafesi" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
@@ -22,20 +22,20 @@
   <header id="top-hud" class="w-full max-w-3xl mx-auto px-2.5 pb-1 z-20 shrink-0">
     <!-- Stats Row -->
     <div class="grid grid-cols-3 gap-1.5">
-      <div class="glass-panel rounded-xl px-2 py-1 text-center">
-        <div class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold leading-none">Skor</div>
+      <div class="glass-panel relative z-20 rounded-xl px-2 py-1 text-center">
+        <div class="text-[10px] uppercase tracking-wider text-slate-300 font-bold leading-none">Skor</div>
         <div id="hud-score" class="text-sm font-extrabold text-amber-300 tabular-nums mt-0.5 leading-tight">0</div>
       </div>
 
-      <div class="glass-panel rounded-xl px-2 py-1 text-center">
-        <div class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold leading-none">Hedef</div>
+      <div class="glass-panel relative z-20 rounded-xl px-2 py-1 text-center">
+        <div class="text-[10px] uppercase tracking-wider text-slate-300 font-bold leading-none">Hedef</div>
         <div id="hud-goals" class="flex items-center justify-center gap-1 mt-0.5">
           <span class="px-1.5 py-0.2 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 text-xs font-extrabold">12</span>
         </div>
       </div>
 
-      <div id="timer-card" class="glass-panel rounded-xl px-2 py-1 text-center transition-colors duration-300">
-        <div id="hud-limit-label" class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold leading-none">Süre</div>
+      <div id="timer-card" class="glass-panel relative z-20 rounded-xl px-2 py-1 text-center transition-colors duration-300">
+        <div id="hud-limit-label" class="text-[10px] uppercase tracking-wider text-slate-300 font-bold leading-none">Süre</div>
         <div id="hud-limit-val" class="text-sm font-extrabold text-emerald-300 tabular-nums mt-0.5 leading-tight">1:15</div>
       </div>
     </div>

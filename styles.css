@@ -501,7 +501,10 @@ body {
 
 /* 6. Safe-Area & Short-Screen (iPhone SE 2, <=700px height) Compact Layout */
 #top-hud {
-  padding-top: max(0.5rem, env(safe-area-inset-top));
+  position: relative;
+  z-index: 20;
+  overflow: visible;
+  padding-top: max(12px, calc(env(safe-area-inset-top) + 8px));
 }
 
 #bottom-dock {
@@ -517,8 +520,8 @@ body {
 
 @media (max-height: 700px) {
   #top-hud {
-    padding-top: max(0.3rem, env(safe-area-inset-top));
-    padding-bottom: 0.15rem;
+    padding-top: max(12px, calc(env(safe-area-inset-top) + 8px));
+    padding-bottom: 0.2rem;
   }
   #bottom-dock {
     padding-top: 0.15rem;
